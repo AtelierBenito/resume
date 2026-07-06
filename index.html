@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Benito Esquenazi — Agentic Product Architect & Builder. RobotBird II." />
+<meta name="color-scheme" content="light dark" />
+<title>Benito Esquenazi — Résumé</title>
+<style>
+  :root {
+    --ground:#F5F7FA; --surface:#FFFFFF; --ink:#0F1E33; --muted:#54677C;
+    --faint:#8091A2; --line:#DCE4EE; --line-soft:#E8EDF4;
+    --navy:#1B3A5C; --accent:#FF6B35; --accent-ink:#D24E1A;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:-apple-system,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","Segoe UI Mono",Menlo,Consolas,monospace;
+    --col:44rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:#0B1524; --surface:#0F1E30; --ink:#E7EDF4; --muted:#9EABBB;
+      --faint:#6B798B; --line:#22344A; --line-soft:#1A2A3D;
+      --navy:#8FB2D6; --accent:#FF7A47; --accent-ink:#FF8A5C;
+    }
+  }
+  :root[data-theme="light"] {
+    --ground:#F5F7FA; --surface:#FFFFFF; --ink:#0F1E33; --muted:#54677C;
+    --faint:#8091A2; --line:#DCE4EE; --line-soft:#E8EDF4;
+    --navy:#1B3A5C; --accent:#FF6B35; --accent-ink:#D24E1A;
+  }
+  :root[data-theme="dark"] {
+    --ground:#0B1524; --surface:#0F1E30; --ink:#E7EDF4; --muted:#9EABBB;
+    --faint:#6B798B; --line:#22344A; --line-soft:#1A2A3D;
+    --navy:#8FB2D6; --accent:#FF7A47; --accent-ink:#FF8A5C;
+  }
+
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:var(--sans); font-size:16px; line-height:1.62;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  .wrap { max-width:var(--col); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.2rem,5vw,2rem) 4rem; }
+
+  /* ---- Masthead ---- */
+  .mast { display:flex; flex-direction:column; gap:.5rem; }
+  .name {
+    font-family:var(--serif); font-weight:600; color:var(--ink);
+    font-size:clamp(2.1rem,6.5vw,3rem); line-height:1.02; letter-spacing:-.01em;
+    margin:0; text-wrap:balance;
+  }
+  .eyebrow {
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--faint); margin:0;
+  }
+  .contact {
+    font-family:var(--mono); font-size:.8rem; color:var(--muted);
+    display:flex; flex-wrap:wrap; gap:.35rem .75rem; margin-top:.4rem;
+  }
+  .contact a { color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1px; }
+  .contact a:hover { color:var(--accent-ink); border-color:var(--accent); }
+  .rule-accent { height:3px; width:56px; background:var(--accent); border:0; margin:1.25rem 0 0; border-radius:2px; }
+
+  /* ---- Toggle ---- */
+  .toggle {
+    margin:1.75rem 0 .25rem; display:inline-flex; padding:3px; gap:2px;
+    background:var(--surface); border:1px solid var(--line); border-radius:999px;
+  }
+  .toggle button {
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase;
+    border:0; background:transparent; color:var(--muted); cursor:pointer;
+    padding:.5rem .95rem; border-radius:999px; transition:color .18s, background .18s;
+  }
+  .toggle button:hover { color:var(--ink); }
+  .toggle button[aria-selected="true"] { background:var(--accent); color:#fff; }
+  .toggle button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  .cut-note { font-family:var(--mono); font-size:.68rem; color:var(--faint); margin:.55rem 0 0; letter-spacing:.04em; }
+
+  /* ---- Article / cuts ---- */
+  article { display:none; }
+  article.active { display:block; animation:fade .32s ease; }
+  @keyframes fade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce){ article.active{ animation:none; } }
+
+  .lead { font-family:var(--serif); font-size:1.16rem; line-height:1.55; color:var(--ink); margin:1.5rem 0 0; }
+  .lead + .lead { margin-top:.9rem; font-size:1rem; font-family:var(--sans); color:var(--muted); line-height:1.62; }
+  .lead strong, p strong { color:var(--ink); font-weight:650; }
+  :root[data-theme="dark"] .lead strong { color:#fff; }
+
+  section { margin-top:2.5rem; }
+  h2 {
+    font-family:var(--mono); font-size:.74rem; font-weight:600; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--navy); margin:0 0 1rem;
+    padding-bottom:.55rem; border-bottom:1px solid var(--line);
+    display:flex; align-items:baseline; gap:.6rem;
+  }
+  h2 .n { color:var(--accent); font-size:.7rem; }
+
+  /* Expertise grid */
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem .75rem; }
+  @media (max-width:540px){ .grid { grid-template-columns:repeat(2,1fr); } }
+  .grid span {
+    font-size:.82rem; color:var(--muted); padding:.15rem 0;
+    border-left:2px solid var(--line-soft); padding-left:.6rem;
+  }
+
+  /* Products — hero content */
+  .product { padding:1.05rem 0; border-top:1px solid var(--line); }
+  .product:first-of-type { border-top:0; padding-top:.2rem; }
+  .product-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem .8rem; }
+  .product-name { font-family:var(--serif); font-size:1.16rem; font-weight:600; color:var(--ink); line-height:1.25; }
+  .tag {
+    font-family:var(--mono); font-size:.62rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent-ink); border:1px solid var(--accent); border-radius:3px; padding:.12rem .4rem; white-space:nowrap;
+  }
+  .product-note { font-family:var(--mono); font-size:.7rem; color:var(--faint); margin:.3rem 0 0; }
+  .product p { margin:.5rem 0 0; color:var(--muted); font-size:.95rem; line-height:1.6; }
+
+  /* Deliver / campaigns blocks */
+  .block { margin-top:1.05rem; }
+  .block:first-of-type { margin-top:0; }
+  .block b { color:var(--ink); font-weight:640; }
+  .block .body { color:var(--muted); font-size:.95rem; }
+  .campaign { margin-top:1rem; }
+  .campaign:first-of-type { margin-top:0; }
+  .campaign .role { font-family:var(--serif); font-size:1.02rem; color:var(--ink); font-weight:600; }
+  .campaign .body { display:block; color:var(--muted); font-size:.93rem; margin-top:.2rem; }
+
+  .prose { color:var(--muted); font-size:.95rem; }
+  .companies { color:var(--ink); font-size:.9rem; line-height:1.9; }
+
+  .tech { font-family:var(--mono); font-size:.8rem; line-height:1.9; color:var(--muted); }
+  .tech b { color:var(--ink); }
+
+  /* Footer meta (shared) */
+  .meta { margin-top:2.75rem; padding-top:1.75rem; border-top:2px solid var(--line); display:grid; grid-template-columns:1fr 1fr; gap:1.5rem 2rem; }
+  @media (max-width:540px){ .meta { grid-template-columns:1fr; } }
+  .meta h3 { font-family:var(--mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); margin:0 0 .4rem; }
+  .meta p { margin:0; font-size:.9rem; color:var(--ink); }
+  .meta .full { grid-column:1 / -1; }
+  .sig { font-family:var(--mono); font-size:.72rem; color:var(--faint); margin-top:2.5rem; letter-spacing:.05em; }
+  .sig a { color:var(--accent-ink); text-decoration:none; }
+
+  /* Print */
+  @media print {
+    :root { --ground:#fff; --surface:#fff; --ink:#111; --muted:#333; --line:#ccc; --navy:#1B3A5C; }
+    body { font-size:11pt; }
+    .toggle, .cut-note, .themebtn { display:none !important; }
+    article { display:none !important; }
+    article.active { display:block !important; }
+    section { margin-top:16pt; break-inside:avoid; }
+    .product, .campaign, .block { break-inside:avoid; }
+    a { color:#111 !important; border:0 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow">RobotBird&nbsp;II · Agentic Product Studio</p>
+    <h1 class="name">Benito Esquenazi</h1>
+    <div class="contact">
+      <a href="mailto:Benito@RobotBird.io">Benito@RobotBird.io</a>
+      <span>914-953-7459</span>
+      <a href="https://www.linkedin.com/in/benitoesquenazi" target="_blank" rel="noopener">linkedin.com/in/benitoesquenazi</a>
+    </div>
+    <hr class="rule-accent" />
+  </header>
+
+  <div class="toggle" role="tablist" aria-label="Résumé version">
+    <button role="tab" id="tab-builder" aria-selected="true" aria-controls="cut-builder">Builder / Architect</button>
+    <button role="tab" id="tab-leader" aria-selected="false" aria-controls="cut-leader">Leadership / Transformation</button>
+  </div>
+  <p class="cut-note">Two cuts, same record — switch the emphasis. Print or ⌘P saves the shown version as PDF.</p>
+
+  <!-- ================= BUILDER / ARCHITECT ================= -->
+  <article id="cut-builder" class="active" role="tabpanel" aria-labelledby="tab-builder">
+    <p class="lead"><strong>Agentic Product Architect &amp; Builder.</strong> Most AI leaders advise on agentic systems. I build and ship them. Over 30 years I turned enterprise operating models into working systems at Moody&rsquo;s, United Airlines, NYSE, HHS, SITA, and Ford — and I now design, build, and operate the <em>agentic</em> ones. Three are in the field today: a production multi-tenant SaaS platform, a private on-domain intelligence platform running live on a company&rsquo;s own commercial data, and the multi-agent operating system that coordinates a fleet of projects in production.</p>
+    <p class="lead">My thesis is simple: <strong>own your intelligence, don&rsquo;t rent it.</strong> The next enterprise advantage is not a smarter public chatbot — it is private, on-domain, agent-first systems that run on your data, in your domain, under your governance. I architect that, I write the code, and I operate what I ship.</p>
+
+    <section>
+      <h2><span class="n">/</span> Areas of Expertise</h2>
+      <div class="grid">
+        <span>Agentic Product Architecture</span><span>Multi-Agent Orchestration</span><span>Full-Stack Agentic Build</span>
+        <span>Private / On-Domain LLM Systems</span><span>MCP Server Design</span><span>Multi-Tenant SaaS Platforms</span>
+        <span>Data Platform &amp; Schema Authority</span><span>RAG &amp; Vector Retrieval</span><span>Agentic SDLC</span>
+        <span>Governance &amp; Worker Attestation</span><span>Cloud Deployment &amp; Ops</span><span>Measurable Value Delivery</span>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> Shipped Agentic Products</h2>
+      <div class="product">
+        <div class="product-head"><span class="product-name">Philo — Custom Agentic SaaS Platform</span><span class="tag">Shipped · Operated</span></div>
+        <p class="product-note">designed · architected · built · operated</p>
+        <p>Production multi-tenant property-management SaaS with an AI intake agent (Philo) across SMS, email, Telegram, and web. Full cost module — quotes → purchase orders → invoices → payments; task management, project lifecycle, multi-property scope, tiered platform admin. Backed by a 101-migration Supabase/Postgres data platform serving as schema authority for the entire ecosystem — RBAC/ACL, taxonomy, approval routing. Multi-instance SDLC, Stripe billing with automated per-tenant provisioning, and integrations to QuickBooks, Slack, and Microsoft&nbsp;365. Deployed and operated on VPS&nbsp;+&nbsp;Vercel — managed, not handed off.</p>
+      </div>
+      <div class="product">
+        <div class="product-head"><span class="product-name">Supply Forge — Private Agentic Intelligence</span><span class="tag">Live</span></div>
+        <p class="product-note">proof: Amazon Product Review Intelligence</p>
+        <p>Private, MCP-connected agentic analytics platform running on a company&rsquo;s <em>own</em> commercial data with zero egress. End-to-end pipeline: scrape → normalize (Postgres raw → core → analytics) → analyze with the Claude API for sentiment, theme extraction, and signal detection across the company&rsquo;s own product reviews and competitor benchmarks. Exposed through a Next.js dashboard and a custom MCP server; Supabase Edge-Function ingestion; pgvector RAG; multi-marketplace. Anchored in a broader Supply Chain Control Tower vision.</p>
+      </div>
+      <div class="product">
+        <div class="product-head"><span class="product-name">The Mesh + Main OS — Agentic Infrastructure</span><span class="tag">In Production</span></div>
+        <p class="product-note">architected · deployed</p>
+        <p>The operating system multi-agent fleets run on: cross-project multi-agent orchestration with an always-on presence daemon, awareness loops, worker governance and attestation, held-worker ratification, and a dispatch/orchestration daemon managing agent lifecycle. Running across a live multi-project mesh — multiple projects coordinating in production today — as a governance and coordination overlay.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> What I Deliver</h2>
+      <div class="block"><b>Agentic Products, End to End —</b> <span class="body">Architecture, code, data model, deployment, and operations of production agentic systems — not prototypes. Three shipped platforms prove the full stack.</span></div>
+      <div class="block"><b>Private, On-Domain Intelligence —</b> <span class="body">Systems that put a company&rsquo;s own data under an LLM inside its own domain, zero egress — MCP-connected, RAG-grounded, governed. The advantage is ownership, not rental.</span></div>
+      <div class="block"><b>Data Platforms That Hold —</b> <span class="body">Postgres/Supabase schemas engineered as authority layers: migrations, RBAC/ACL, taxonomy, approval routing — the substrate a serious agentic product needs to survive real tenants.</span></div>
+      <div class="block"><b>Multi-Agent Orchestration &amp; Governance —</b> <span class="body">Always-on presence, awareness, worker attestation, and ratification across a live mesh — Fortune 500 governance discipline, now encoded into how agents coordinate.</span></div>
+      <div class="block"><b>Enterprise Rigor on Every Build —</b> <span class="body">Structured lifecycles, decision logging, knowledge capture, and documentation standards that treat each agentic build like an enterprise program — because for 30 years, that is what they were.</span></div>
+      <div class="block"><b>Value Realization —</b> <span class="body">Every system tied to outcome — including $2M+ annual cost avoidance at Moody&rsquo;s and $250K recovered in asset disposition.</span></div>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> Selected Enterprise Campaigns</h2>
+      <div class="campaign"><span class="role">United Airlines — 2025</span><span class="body">Led enterprise-wide transformation across 5 divisions (Digital Technology, Cybersecurity, Finance, Procurement, Service Management): 3-year strategic plan, future-state operating model, 3-tier governance architecture with charters, decision rights, RACI, prioritization framework, and executive KPI system.</span></div>
+      <div class="campaign"><span class="role">HHS — Health and Human Services — 2022</span><span class="body">Established a strategic vision incorporating 60+ enhancement capabilities over a 5-year term; designed program governance, organizational requirements, and system-integration architecture.</span></div>
+      <div class="campaign"><span class="role">Moody&rsquo;s — Vice President — 2012–2015</span><span class="body">Accountable to senior executives for global program strategy; drove multimillion-dollar annual cost avoidance; established steering and governance committees and enterprise RACI; represented Moody&rsquo;s in M&amp;A for technology assets, procurement, and sourcing.</span></div>
+      <div class="campaign"><span class="role">SITA — Geneva — 2009</span><span class="body">Designed enterprise-wide governance and reconciliation for an organization spanning 240 global locations; delivered future-state program with gap analysis and transition plan.</span></div>
+      <div class="campaign"><span class="role">NYSE — New York Stock Exchange — 2005–2010</span><span class="body">Architected a global program across international operations; led consolidation of distributed systems; defined global roles, processes, and policy; key contributor in enterprise platform conversion (PeopleSoft → Oracle).</span></div>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> Technology</h2>
+      <p class="tech"><b>Claude / Anthropic API</b> · Claude Code / Agentic SDLC · Multi-Agent Orchestration · Model Context Protocol (MCP) · Next.js · Supabase / Postgres · pgvector RAG · Stripe · Vercel&nbsp;+&nbsp;VPS · Enterprise API &amp; Webhook Integration</p>
+    </section>
+  </article>
+
+  <!-- ================= LEADERSHIP / TRANSFORMATION ================= -->
+  <article id="cut-leader" role="tabpanel" aria-labelledby="tab-leader">
+    <p class="lead"><strong>Agentic Transformation Leader — who builds and ships.</strong> Forty percent of agentic projects are headed for cancellation — not from technology failures, but from governance, operating-model, and organizational-readiness failures. Eighty-four percent of companies have not redesigned roles for AI. The gap between AI investment and business impact keeps widening.</p>
+    <p class="lead">I bring 30 years of enterprise transformation — value-driven, risk-reducing, operating-model-improving — to the agentic era, and I lead it from the front: designing governance that actually governs, redesigning organizations for human-agent operations, and <strong>building the systems myself.</strong> I don&rsquo;t advise from a distance. Three agentic products are in the field now to prove it — a production multi-tenant SaaS platform, a private on-domain intelligence platform on a company&rsquo;s own commercial data, and the multi-agent operating system coordinating a fleet of projects in production.</p>
+
+    <section>
+      <h2><span class="n">/</span> Areas of Expertise</h2>
+      <div class="grid">
+        <span>Agentic AI Transformation</span><span>Enterprise Governance</span><span>Operating Model Design</span>
+        <span>Human-Agent Operations</span><span>AI Risk &amp; Compliance</span><span>Multi-Agent Orchestration</span>
+        <span>Private / On-Domain AI Systems</span><span>Strategic Program Leadership</span><span>Organizational Redesign</span>
+        <span>Change Management</span><span>Fortune 500 Advisory</span><span>Measurable Value Delivery</span>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> What I Deliver</h2>
+      <div class="block"><b>Agentic Transformation Leadership —</b> <span class="body">Lead the organizational shift to agentic operations with the discipline deployed across 20+ enterprise programs, 30 years, and 5 industries — and I build the systems that make it real.</span></div>
+      <div class="block"><b>Operating Model Redesign —</b> <span class="body">Architect human-agent operating models defining decision rights, accountability, escalation protocols, and hybrid team configurations — proven at United Airlines (5 divisions) and SITA (240 global locations).</span></div>
+      <div class="block"><b>Governance Architecture &amp; Enterprise Controls —</b> <span class="body">Stand up governance that works at scale — oversight, compliance frameworks, steering committees, audit mechanisms — including 3-tier governance at United, now encoded into live agent worker-attestation and ratification.</span></div>
+      <div class="block"><b>Agentic-First Process Redesign —</b> <span class="body">Rethink enterprise processes from first principles: multi-agent orchestration, automation architecture, and governance systems — redesigning what is possible when autonomous agents are part of the operating fabric.</span></div>
+      <div class="block"><b>Risk Reduction &amp; Continuous Governance —</b> <span class="body">Embed real-time governance into agentic operations: automated monitoring, escalation protocols, decision audit trails — delivering $2M+ annual cost avoidance at Moody&rsquo;s and $250K recovered in asset disposition.</span></div>
+      <div class="block"><b>Value Realization &amp; Measurable Outcomes —</b> <span class="body">Every initiative tied to business impact — including 60+ enhancement capabilities at HHS and enterprise-wide consolidation at NYSE.</span></div>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> Proof — Built and Shipped</h2>
+      <div class="product">
+        <div class="product-head"><span class="product-name">Custom Agentic SaaS Platform</span><span class="tag">Philo · Operated</span></div>
+        <p>Designed, architected, built, and operates a production multi-tenant property-management SaaS: an AI intake agent across SMS/email/Telegram/web, a full quote → PO → invoice → payment cost module, and a 101-migration Supabase/Postgres data platform serving as schema authority. Multi-instance SDLC, Stripe billing, automated per-tenant provisioning; deployed and operated on VPS&nbsp;+&nbsp;Vercel.</p>
+      </div>
+      <div class="product">
+        <div class="product-head"><span class="product-name">Private Agentic Intelligence</span><span class="tag">Supply Forge · Live</span></div>
+        <p>Built a private, MCP-connected analytics platform on a company&rsquo;s <em>own</em> commercial data with zero egress: scrape → normalize → Claude-API analysis (sentiment, theme, signal) of the company&rsquo;s own reviews and competitor benchmarks, exposed via a Next.js dashboard and custom MCP server, with pgvector RAG. <em>Own your intelligence, don&rsquo;t rent it.</em></p>
+      </div>
+      <div class="product">
+        <div class="product-head"><span class="product-name">Agentic Infrastructure</span><span class="tag">The Mesh + Main OS</span></div>
+        <p>Architected and deployed the operating system multi-agent fleets run on: always-on presence, awareness loops, worker governance and attestation, held-worker ratification, and a dispatch/orchestration daemon — running across a live multi-project mesh in production today.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> Selected Campaigns</h2>
+      <div class="campaign"><span class="role">United Airlines — 2025</span><span class="body">Led enterprise-wide transformation spanning 5 divisions. Delivered a 3-year strategic plan with maturity roadmap, future-state operating model, 3-tier governance committee architecture with charters, decision rights, RACI, prioritization framework, and executive KPI system.</span></div>
+      <div class="campaign"><span class="role">HHS — Health and Human Services — 2022</span><span class="body">Established a strategic vision incorporating 60+ enhancement capabilities over a 5-year term; designed program governance, organizational requirements, and system-integration architecture.</span></div>
+      <div class="campaign"><span class="role">Moody&rsquo;s — Vice President — 2012–2015</span><span class="body">Accountable to senior executives for global program strategy; drove multimillion-dollar annual cost avoidance; established steering and governance committees, defined enterprise RACI; represented Moody&rsquo;s in M&amp;A for technology assets, procurement, and sourcing.</span></div>
+      <div class="campaign"><span class="role">SITA — Geneva — 2009</span><span class="body">Designed enterprise-wide governance and reconciliation for an organization managing 240 global locations; delivered future-state program with gap analysis and transition plan.</span></div>
+      <div class="campaign"><span class="role">NYSE — New York Stock Exchange — 2005–2010</span><span class="body">Architected a global program across international operations; led consolidation of distributed systems; defined global roles, processes, and policy; key contributor in enterprise platform conversion (PeopleSoft → Oracle).</span></div>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> Agentic-First Practice</h2>
+      <p class="prose">I lead agentic transformation from the front lines, building the systems I architect. The rigor that governed Fortune 500 programs now governs how I design, build, and deploy agentic systems: structured development lifecycles, institutional-knowledge capture, decision logging, and documentation standards that treat every agentic build like an enterprise program — applied first-principles to the problems I have solved for three decades.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> Prior Transformation Campaigns</h2>
+      <p class="companies">Ford Motor · Verisk · Wyndham Hotels &amp; Resorts · Hennepin County · Mizuho · Lennar · Nathonson &amp; Associates (M&amp;A) · Northrop Grumman · Morgan Stanley · Ameritrade · New York Life · Compucom · Siemens Business Systems · GE Capital ITS</p>
+      <p class="prose" style="margin-top:.6rem"><b style="color:var(--ink)">20+ enterprise transformation programs</b> across financial services, healthcare, hospitality, government, and defense — each involving operating-model design, governance architecture, executive stakeholder alignment, and measurable outcomes: the same disciplines now required to lead agentic transformation at scale.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">/</span> Technology</h2>
+      <p class="tech"><b>Claude / Anthropic API</b> · Claude Code / Agentic SDLC · Multi-Agent Orchestration · Model Context Protocol (MCP) · RAG Architecture · Next.js · Supabase / Postgres · Enterprise API &amp; Webhook Integration</p>
+    </section>
+  </article>
+
+  <!-- ================= SHARED FOOTER META ================= -->
+  <div class="meta">
+    <div>
+      <h3>Education</h3>
+      <p>M.S. in Management (MSM)<br />Polytechnic Institute, New York University</p>
+    </div>
+    <div>
+      <h3>Languages</h3>
+      <p>English (Expert) · Spanish (Native)</p>
+    </div>
+    <div class="full">
+      <h3>Credentials</h3>
+      <p>Six Sigma Black Belt · ITIL Masters · Published Author · Conference Presenter (3 consecutive years) · ServiceNow Certified</p>
+    </div>
+  </div>
+
+  <p class="sig">Benito Esquenazi · RobotBird · <a href="mailto:Benito@RobotBird.io">Benito@RobotBird.io</a> · 914-953-7459</p>
+</div>
+
+<script>
+  (function () {
+    var tabs = { builder: document.getElementById('tab-builder'), leader: document.getElementById('tab-leader') };
+    var cuts = { builder: document.getElementById('cut-builder'), leader: document.getElementById('cut-leader') };
+    function select(which) {
+      Object.keys(tabs).forEach(function (k) {
+        var on = k === which;
+        tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+        cuts[k].classList.toggle('active', on);
+      });
+    }
+    tabs.builder.addEventListener('click', function () { select('builder'); });
+    tabs.leader.addEventListener('click', function () { select('leader'); });
+  })();
+</script>
+</body>
+</html>
